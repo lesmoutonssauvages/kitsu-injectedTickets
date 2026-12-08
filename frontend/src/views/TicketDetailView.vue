@@ -142,7 +142,7 @@ watch(
         <span class="icon is-small">
           <ArrowLeftIcon :size="16" />
         </span>
-        <span>{{ t('tasks.back_to_list') }}</span>
+        <span>{{ t('main.back') }}</span>
       </RouterLink>
     </div>
 

@@ -436,7 +436,7 @@ var ie = { class: "task-selector" }, D = {
 			class: "button flexrow-item",
 			to: { name: "list" }
 		}, {
-			default: g(() => [d("span", z, [e(c(C), { size: 16 })]), d("span", null, s(c(x)("tasks.back_to_list")), 1)]),
+			default: g(() => [d("span", z, [e(c(C), { size: 16 })]), d("span", null, s(c(x)("main.back")), 1)]),
 			_: 1
 		})]), j.value ? (u(), r("p", B, s(c(x)("main.loading")), 1)) : (u(), r("form", {
 			key: 1,
@@ -507,7 +507,7 @@ var ie = { class: "task-selector" }, D = {
 			})])
 		], 32))]));
 	}
-}, [["__scopeId", "data-v-3e0ae7c8"]]);
+}, [["__scopeId", "data-v-8cd62547"]]);
 export { Jt as default };
 
-//# sourceMappingURL=TicketDetailView-D9OTYzUD.js.map
+//# sourceMappingURL=TicketDetailView-B6Vxg0zo.js.map
