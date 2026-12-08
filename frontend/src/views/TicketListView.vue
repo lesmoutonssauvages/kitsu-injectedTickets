@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Plus } from 'lucide-vue-next'
+import { PlusIcon } from '@lucide/vue'
 import TicketList from '../components/TicketList.vue'
 import { useHostCatalogs } from '../composables/useHostCatalogs'
 import { useTicketsApi } from '../composables/useTicketsApi'
@@ -155,7 +155,7 @@ watch([productionId, episodeId], () => {
         </div>
         <RouterLink class="button" :to="{ name: 'new' }">
           <span class="icon is-small">
-            <Plus :size="16" />
+            <PlusIcon :size="16" />
           </span>
           <span>{{ t('tickets.create.submit') }}</span>
         </RouterLink>

@@ -2,4 +2,10 @@
 export const SHARED_GLOBAL = '__KITSU_SHARED__'
 
 /** Packages borrowed from the host — never bundled into plugin.js. */
-export const DEFAULT_SHARED_DEPS = ['vue', 'vue-router', 'vuex', 'vue-i18n']
+export const DEFAULT_SHARED_DEPS = [
+  'vue',
+  'vue-router',
+  'vuex',
+  'vue-i18n',
+  '@lucide/vue'
+]

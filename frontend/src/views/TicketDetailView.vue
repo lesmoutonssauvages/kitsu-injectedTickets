@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { ArrowLeft } from 'lucide-vue-next'
+import { ArrowLeftIcon } from '@lucide/vue'
 import TaskSelector from '../components/TaskSelector.vue'
 import { useHostCatalogs } from '../composables/useHostCatalogs'
 import { useTicketsApi } from '../composables/useTicketsApi'
@@ -140,7 +140,7 @@ watch(
       </h1>
       <RouterLink class="button flexrow-item" :to="{ name: 'list' }">
         <span class="icon is-small">
-          <ArrowLeft :size="16" />
+          <ArrowLeftIcon :size="16" />
         </span>
         <span>{{ t('tasks.back_to_list') }}</span>
       </RouterLink>

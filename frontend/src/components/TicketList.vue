@@ -3,17 +3,17 @@ import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
-  CalendarClock,
-  CalendarPlus,
-  ClipboardList,
-  Factory,
-  Pencil,
-  Ticket,
-  Trash2,
-  Tv,
-  UserCheck,
-  UserPlus,
-} from 'lucide-vue-next'
+  CalendarClockIcon,
+  CalendarPlusIcon,
+  ClipboardListIcon,
+  FactoryIcon,
+  PencilIcon,
+  TicketIcon,
+  Trash2Icon,
+  TvIcon,
+  UserCheckIcon,
+  UserPlusIcon,
+} from '@lucide/vue'
 
 const props = defineProps({
   tickets: { type: Array, required: true },
@@ -101,7 +101,7 @@ const personName = id => (id && personMap.value[id]) || formatId(id)
 
 <template>
   <div v-if="tickets.length === 0" class="empty-state">
-    <Ticket :size="48" class="empty-icon" />
+    <TicketIcon :size="48" class="empty-icon" />
     <p class="empty-text">{{ t('tickets.no_tickets') }}</p>
   </div>
 
@@ -128,7 +128,7 @@ const personName = id => (id && personMap.value[id]) || formatId(id)
               :to="{ name: 'detail', params: { ticketId: ticket.id } }"
               :title="t('main.edit')"
             >
-              <Pencil :size="16" />
+              <PencilIcon :size="16" />
             </RouterLink>
             <button
               type="button"
@@ -138,7 +138,7 @@ const personName = id => (id && personMap.value[id]) || formatId(id)
               :title="t('main.delete')"
               @click="confirmDelete(ticket)"
             >
-              <Trash2 :size="16" />
+              <Trash2Icon :size="16" />
             </button>
           </div>
         </div>
@@ -150,46 +150,46 @@ const personName = id => (id && personMap.value[id]) || formatId(id)
         <div class="ticket-footer">
           <div class="ticket-meta">
             <span v-if="ticket.task_id" class="meta-item">
-              <ClipboardList :size="16" class="meta-icon" />
+              <ClipboardListIcon :size="16" class="meta-icon" />
               <span class="meta-label">{{ t('tickets.fields.task') }}</span>
               <span class="meta-value">{{ formatId(ticket.task_id) }}</span>
             </span>
             <span v-if="ticket.person_id" class="meta-item">
-              <UserPlus :size="16" class="meta-icon" />
+              <UserPlusIcon :size="16" class="meta-icon" />
               <span class="meta-label">{{ t('tickets.fields.created_by') }}</span>
               <span class="meta-value">{{ personName(ticket.person_id) }}</span>
             </span>
             <span v-if="ticket.assignee_id" class="meta-item">
-              <UserCheck :size="16" class="meta-icon" />
+              <UserCheckIcon :size="16" class="meta-icon" />
               <span class="meta-label">{{ t('tickets.fields.assigned_to') }}</span>
               <span class="meta-value">{{ personName(ticket.assignee_id) }}</span>
             </span>
             <span v-if="ticket.project_id" class="meta-item">
-              <Factory :size="16" class="meta-icon" />
+              <FactoryIcon :size="16" class="meta-icon" />
               <span class="meta-label">{{ t('tickets.fields.production') }}</span>
               <span class="meta-value">{{ productionName(ticket.project_id) }}</span>
             </span>
             <span v-if="ticket.episode_name || ticket.episode_id" class="meta-item">
-              <Tv :size="16" class="meta-icon" />
+              <TvIcon :size="16" class="meta-icon" />
               <span class="meta-label">{{ t('tickets.fields.episode') }}</span>
               <span class="meta-value">
                 {{ ticket.episode_name || formatId(ticket.episode_id) }}
               </span>
             </span>
             <span v-if="ticket.sequence_name" class="meta-item">
-              <ClipboardList :size="16" class="meta-icon" />
+              <ClipboardListIcon :size="16" class="meta-icon" />
               <span class="meta-label">{{ t('tickets.fields.sequence') }}</span>
               <span class="meta-value">{{ ticket.sequence_name }}</span>
             </span>
           </div>
           <div class="ticket-dates">
             <div v-if="ticket.created_at" class="ticket-date">
-              <CalendarPlus :size="16" class="meta-icon" />
+              <CalendarPlusIcon :size="16" class="meta-icon" />
               <span class="meta-label">{{ t('tickets.fields.created') }}</span>
               <span>{{ formatDate(ticket.created_at) }}</span>
             </div>
             <div v-if="ticket.updated_at" class="ticket-date">
-              <CalendarClock :size="16" class="meta-icon" />
+              <CalendarClockIcon :size="16" class="meta-icon" />
               <span class="meta-label">{{ t('tickets.fields.updated') }}</span>
               <span>{{ formatDate(ticket.updated_at) }}</span>
             </div>
