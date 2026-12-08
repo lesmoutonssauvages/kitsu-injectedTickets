@@ -17,9 +17,6 @@ export default defineConfig({
     ...plugin.optimizeDeps,
     exclude: [
       ...(plugin.optimizeDeps?.exclude ?? []),
-      // lucide-vue-next depends on Vue: Vite prebundle could resolve a different
-      // copy than the host (__KITSU_SHARED__), breaking icons in dev.
-      'lucide-vue-next',
       '@cgwire/kitsu-client',
     ],
   },
